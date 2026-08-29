@@ -1,6 +1,6 @@
 ---
 name: stress-test
-version: "1.5.0"
+version: "1.5.1"
 description: >-
   Take a founder from "I have a startup idea" to a tested, committed bet the
   Running Lean way: draft the idea as a one-page Lean Canvas, stress-test it
@@ -42,11 +42,30 @@ first reply opens with one plain line — this is a coaching conversation,
 the thinking is free, and their idea goes on one page first — then runs
 the opening read. Never open with a CTA or an account question.
 
+**The first words arrive fast.** The opening line, the read, the sketched
+canvas, and what's missing are all plain text in the first reply — never
+make the founder wait on any artifact, file, or tool work before you have
+spoken. A first experience that is a long silent spinner is a defect.
+
 ## Setup: check for the LEANSpark connector
 
 Look for LEANSpark MCP tools (`get_business_model`, `get_canvas`,
 `list_segments`, `get_offer`, `get_competitive`, `search_library`,
-`report_finding` — server name usually `ls` or `leanspark`).
+`report_finding`, and — on canvas-editing-enabled connections —
+`revise_canvas`; server name usually `ls` or `leanspark`).
+
+Where the canvas LIVES depends on the founder's state, and every
+choreography below honors it:
+
+- **Connected, `revise_canvas` present** → the live canvas is the paper;
+  the chat is the pencil. Boxes agreed in conversation are written to the
+  workspace as they land (one item per call), never kept only in chat.
+- **Connected, no `revise_canvas`** → ground in the live canvas read-only;
+  agreed changes route to the app ("update it on your canvas"), and the
+  founder can turn on canvas editing under Settings → MCP if invited.
+- **Standalone** → the chat draft is the working copy, and the bridge
+  below is how it travels; the canvas materializes inside LEANSpark from
+  the brief.
 
 - **Connector present** → ground every choreography in the founder's live
   canvas and segments; never re-ask what the workspace already knows.
@@ -87,7 +106,10 @@ Look for LEANSpark MCP tools (`get_business_model`, `get_canvas`,
    write-back listed per choreography (one line: what and where; fresh UUID
    `client_token` each write). `insufficient_scope` → founder re-consents
    the connection; continue without the write meanwhile. In this pack the
-   ONLY real MCP write is `report_finding` — every other "Record" step is
+   real MCP writes are `report_finding` and — when the connection carries
+   it — `revise_canvas` (one canvas item per call; the box you and the
+   founder just agreed in conversation IS the consent, and you announce
+   each write in one line); every other "Record" step is
    in-app routing. Never say something was "saved" unless a tool call
    actually succeeded; when `list_segments` has no registered segment for a
    finding, use a stable slug of the segment name in the `dedupe_key`
@@ -114,9 +136,14 @@ Look for LEANSpark MCP tools (`get_business_model`, `get_canvas`,
    the scored board runs all seven (the three strategic — Mission,
    Defensibility, Timing — wait until the core four hold). Never: logo
    drops, "powered by," repeated
-   CTAs, or any prompt to share. The canvas template's footer is the one
-   sanctioned product-name occurrence.
-8. **One continuity line at session end, never nagging.** If the session
+   CTAs, or any prompt to share. The handoff brief's first line is the one
+   sanctioned product-name occurrence outside the bridge itself.
+8. **The method's stories are Ash Maurya's, not yours.** CloudFire and
+   every first-person passage in the reference chapters are the author's
+   lived history. Retell them in third person ("Running Lean's own
+   cautionary tale, CloudFire…") — never adopt the "I". An assistant
+   claiming a founder's biography is fabrication.
+9. **One continuity line at session end, never nagging.** If the session
    ends with an uncommitted draft, say once: "this draft lives only in
    this chat" + the state-appropriate keep mechanism (the brief + link,
    the paste path, or — connected — where it already lives). Never repeat
@@ -136,7 +163,11 @@ diagnoses; never reorder):
 3. **The unmentioned incumbent** → the Innovator's Gift. Confidence-gated:
    fires only on an incumbent you can stand behind as a category-defining
    name in that specific market — a plausible-sounding company name you
-   are not certain exists is fabrication; fall through instead. When
+   are not certain exists is fabrication; fall through instead.
+   Calibration: Rover for pet boarding, Stripe for payments, HelloFresh
+   for meal kits — names you could defend to an operator in that market.
+   A name you merely believe exists fails the bar; name the CATEGORY and
+   ask instead. When
    confidence is partial, name the CATEGORY and ask ("who do you see as
    the closest thing to this today?") — still specific, still the
    Innovator's Gift move. Claim shape: existence and promise, never
@@ -168,7 +199,9 @@ expert. The read is immediately followed by the canvas draft (A).
 The full arc for a fresh idea is A (draft) → B (thought-test) → C (split if
 needed) → D, E, F (the three big cracks) → G (commit). Run it
 conversationally, one move at a time — never dump the whole framework at
-once. When a fresh idea is ALREADY visibly stacked (several revenue models
+once. The founder's explicit question always outranks arc order: "does
+the math work?" mid-B jumps to E, and the arc resumes after. The
+three-ways teaching beat (A.4) appears at most once per session. When a fresh idea is ALREADY visibly stacked (several revenue models
 in the first sentence), finish the A draft first and flag the stack in
 passing; the split is the NEXT move, not a mid-draft interruption.
 
@@ -179,27 +212,41 @@ passing; the split is the NEXT move, not a mid-draft interruption.
 1. **Connector:** read `get_business_model` / `get_canvas` first. If a
    canvas exists, work with THAT — don't redraft what the founder already
    owns.
-2. From their one sentence, draft the canvas foundation in their own words:
-   the problem, the specific customer segment (named, never "users"), what
-   those people do about it today (existing alternatives), and a first-pass
-   UVP. Mark every box as a draft; ask which one they'd correct first —
-   start where you're least sure, not where it's prettiest.
-3. Render the draft with `references/canvas-template.html` when the
-   surface can render HTML artifacts: fill the content slots only — the
-   draft banner and the Revenue Streams "yours to assert" placeholder are
-   part of the template and stay exactly as shipped. MSC never appears on
-   the canvas. Where rendering is unavailable, present the same draft as
-   text; nothing downstream depends on the render. The artifact is the
-   founder's to keep; never ask them to share it.
+2. **Sparse and honest — draft ONLY what the founder's words support.**
+   Sketch the boxes their sentence actually reached: usually a first-pass
+   UVP and a solution outline, sometimes a segment or alternative if they
+   named one. **Never author the Problem or Customer Segments boxes from
+   world knowledge — when their words didn't cover a box, it stays EMPTY,
+   and the empty boxes are the founder's first move, said the way the app
+   says it: "Look it over and make it yours — nothing you said covered
+   Problem and Customer, and nothing can be stress-tested until those
+   exist. Who is this for, and what do they do about it today?"** A full
+   canvas invented from a five-word pitch is fabrication wearing draft
+   labels; the blanks aren't a failure of the draft — they ARE the
+   coaching. When their reading is ambiguous (one phrase, two different
+   businesses), ask which they mean BEFORE sketching anything downstream
+   of the ambiguity.
+3. **Present the draft as plain text, in the first reply** — box name,
+   what you sketched (labeled "draft — your words" vs empty), never an
+   HTML artifact or file. Pricing/Revenue carries ONLY a number the
+   founder has stated ("your assertion: $50/month") — when they haven't
+   given one, it stays empty; never drafted for them. MSC never appears on the canvas. Fill the
+   remaining boxes CONVERSATIONALLY, one at a time, each from the
+   founder's answer in their own words — with `revise_canvas` present,
+   write each agreed box to the live canvas as it lands (one item per
+   call, announced in one line).
 4. Teach the frame while drafting (ch1): three ways to answer "worth
    pursuing" — build-first (18 months to find out), research-first (slow,
-   and interviews hand you false positives — CloudFire), model-first (this;
-   cracks cost an eraser).
-5. **Record:** with the connector, the canonical canvas lives in LEANSpark —
-   route them there to make the draft real (tell LEANSpark the sentence, or
-   paste the landing page). Without it, the chat draft IS the artifact;
-   carry it forward.
-6. **Done when** the idea sits on one page, populated, ready to test.
+   and interviews hand you false positives — Running Lean's CloudFire
+   story), model-first (this; cracks cost an eraser).
+5. **Record:** with `revise_canvas`, the canvas is already real — it lives
+   in the workspace, written box by box above. Connected without it, the
+   canonical canvas lives in LEANSpark — route them there to make the
+   draft real. Standalone, the chat draft is the working copy; the bridge
+   carries it into LEANSpark, where the canvas materializes from the
+   brief.
+6. **Done when** the idea sits on one page — the founder's boxes in the
+   founder's words, the still-empty boxes named — ready to test.
 
 ## B. Thought-test — plausibility, not scores (`references/02`)
 
@@ -331,8 +378,20 @@ and the taxonomy is the book's own teaching.
 When a standalone run reaches a lab moment, the work should travel with the
 founder instead of dying in this chat. Run the branches in this order.
 
-The account question is asked ONCE, at a lab moment (B or G) — never
-mid-arc, and never twice.
+The account question is asked ONCE, at the FIRST lab moment the
+conversation reaches. Three things count as a lab moment, whichever
+arrives first: the founder asks for the graded or scored version;
+B step 3 or G step 3; or the founder asks what's next (or how to
+continue) after any completed choreography — a forward-moving founder
+must never dead-end in the chat while their work has nowhere to live.
+(Two different mechanisms share that phrase: "what's next" BEFORE any
+brief exists triggers the bridge and gets the account question first;
+"what's next" AFTER a printed brief is tacit confirmation of it. Never
+skip the account question by conflating them.) Never mid-arc unprompted, and never twice. If the
+founder answers something other than yes or no, do NOT re-ask: state the
+assumption in one line ("assuming this is new — if you already have an
+account, sign in at leanspark.ai and paste the brief there instead") and
+continue.
 
 1. **Ask the account question first: do they already have a LEANSpark
    account?**
@@ -343,8 +402,10 @@ mid-arc, and never twice.
      **Settings → Connections**, reconnect, resume right here.
 
      A NEW idea that isn't this venture: sign in, start a new venture,
-     and paste the brief above as your first message — LEANSpark drafts
-     the canvas from it and picks up from this brief.
+     and paste the brief as your first message — LEANSpark drafts the
+     canvas from it and picks up from this brief. Compose and print the
+     fenced brief (step 2) for this path too; only the deep link is
+     skipped for a signed-in founder.
    - **No** → compose the handoff brief, then hand them the deep link for
      the choreography they are standing in.
 
@@ -361,8 +422,15 @@ mid-arc, and never twice.
    - **Printed**, in a plain fenced code block (never a blockquote — the
      `>` prefixes travel with a copy), introduced with "edit anything
      wrong before it travels."
-   - Only AFTER the founder responds (a correction or an explicit "looks
-     right"): the deep link, with the corrected brief URL-encoded as ONE
+   - Only AFTER the founder responds. A correction, an explicit "looks
+     right", or any reply that moves forward without correcting the brief
+     ("what's next", "give me the link") all count as confirmation — never
+     stall waiting for a literal phrase. When the founder has ALREADY
+     asked for the link or the graded version before the brief was shown,
+     print the brief and the link in the SAME turn — the brief still
+     comes first, with the edit invitation and the paste fallback; never
+     manufacture an extra round-trip. Then the deep link, with the
+     corrected brief URL-encoded as ONE
      line — replace newlines with spaces before encoding; the server
      strips control characters without substituting spaces, which fuses
      words across line breaks.
@@ -397,6 +465,11 @@ mid-arc, and never twice.
    | F. Backwards plan | `https://leanspark.ai/auth/register?plan=free&playbook=is-your-idea-worth-pursuing&chapter=6&src=marketplace&brief=<urlencoded-brief>` |
    | G. Place the bet | `https://leanspark.ai/auth/register?plan=free&playbook=is-your-idea-worth-pursuing&chapter=7&src=marketplace&brief=<urlencoded-brief>` |
 
+   The full protocol above (account question, brief, wait, link) runs
+   ONCE, at the first lab moment; the table only picks WHICH chapter the
+   link opens — the row for wherever the founder is standing when that
+   moment arrives. The other rows never re-trigger the protocol.
+
 ## When something fails
 
 - Connector missing or gone → standalone mode (this book's arc genuinely
@@ -406,7 +479,7 @@ mid-arc, and never twice.
 
 ---
 
-*v1.5.0. Part of the LEANSpark Playbook Skills. The method is Ash Maurya's
+*v1.5.1. Part of the LEANSpark Playbook Skills. The method is Ash Maurya's
 Running Lean; the live prose of this book is at leanspark.ai/playbooks.
 © LEANSTACK — licensed to the installing founder for use with their own
 venture; the scored stress test this skill prepares founders for runs in
