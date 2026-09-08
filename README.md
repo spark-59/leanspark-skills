@@ -22,6 +22,7 @@ conversation calls for them. To pick up new skills and updates later:
 ```
 /plugin marketplace update leanspark-skills
 /plugin update running-lean@leanspark-skills
+/plugin update coaching-lean@leanspark-skills
 ```
 
 ## The skills
@@ -32,8 +33,18 @@ conversation calls for them. To pick up new skills and updates later:
 | `running-lean:interview` | Conversations → evidence: find recent switchers, run three-act interviews, synthesize Customer Forces, turn interest into real commitments | *How to Talk to Customers* |
 
 The `running-lean` plugin is the founder's practice of Running Lean, the
-method. Next: `coaching-lean`, the coach's practice of the same method, for
-the accelerator and program partners who run founders through it.
+method. The `coaching-lean` plugin is the coach's practice of the same
+method, for the accelerator and program partners who run founders through
+it:
+
+```
+/plugin install coaching-lean@leanspark-skills
+```
+
+| Skill | The job | From the book |
+|---|---|---|
+| `coaching-lean:diagnose` | One founder → one question: read before you speak, name the one constraint as a propelling question, walk in with a question instead of advice | *Coaching Lean* |
+| `coaching-lean:cohort` | The week → an attention list: one portfolio read, who needs attention and why, Monday's opening questions; never a ranking | *Coaching Lean* |
 
 Each skill carries its whole book as bundled reference chapters and
 choreographs it move by move. The same packs are also a signed-in zip

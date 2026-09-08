@@ -1,0 +1,9 @@
+{
+  "name": "coaching-lean",
+  "version": "1.0.0",
+  "description": "Coaching Lean for your AI agent: prepare one founder's session, run the week across a cohort. The coach's practice of Running Lean, complete playbook choreographies. Works best with the LEANSpark connector (MCP) for coaches and accelerator admins.",
+  "author": {
+    "name": "LEANSTACK",
+    "url": "https://leanspark.ai"
+  }
+}
