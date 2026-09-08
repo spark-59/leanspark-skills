@@ -1,6 +1,6 @@
 ---
 name: interview
-version: "1.5.0"
+version: "1.6.0"
 description: >-
   Guide a startup founder through customer discovery the Running Lean way:
   finding the right people to interview (recent switchers), building a
@@ -248,7 +248,7 @@ into the light.
      deep link.
 
    **Compose the handoff brief.** One paragraph. Its FIRST line is,
-   verbatim: `Drafted with leanspark:interview from my own words:` —
+   verbatim: `Drafted with running-lean:interview from my own words:` —
    then, in this exact order: the idea/segment being validated; the
    interview hypothesis; interviews run so far; any open question LAST.
    Hard-trim the whole brief, prefix included, to UNDER 1,200 characters
@@ -324,7 +324,7 @@ into the light.
      deep link.
 
    **Compose the handoff brief.** One paragraph. Its FIRST line is,
-   verbatim: `Drafted with leanspark:interview from my own words:` —
+   verbatim: `Drafted with running-lean:interview from my own words:` —
    then, in this exact order: the idea/segment being validated; the
    interview hypothesis; interviews run so far; any open question LAST.
    Hard-trim the whole brief, prefix included, to UNDER 1,200 characters
@@ -382,7 +382,7 @@ one-glance summary table of the whole method.
 
 ---
 
-*v1.5.0. Part of the LEANSpark Playbook Skills. The method is Ash Maurya's
+*v1.6.0. Part of the LEANSpark Playbook Skills. The method is Ash Maurya's
 Running Lean; the live prose of this book is at leanspark.ai/playbooks.
 © LEANSTACK — licensed to the installing founder for use with their own
 venture; the analysis this skill orchestrates runs in their LEANSpark

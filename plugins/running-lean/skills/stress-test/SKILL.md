@@ -1,6 +1,6 @@
 ---
 name: stress-test
-version: "1.5.1"
+version: "1.6.0"
 description: >-
   Take a founder from "I have a startup idea" to a tested, committed bet the
   Running Lean way: draft the idea as a one-page Lean Canvas, stress-test it
@@ -194,7 +194,7 @@ expert. The read is immediately followed by the canvas draft (A).
 | "Does the math work?" / pricing / market size | `references/05` | **E. Viability math** |
 | "Can I build this?" / roadmap to the goal | `references/06` | **F. Backwards plan** |
 | Torn between directions / ready to decide | `references/07` | **G. Place the bet** |
-| Committed a bet, asks what's next | `references/08` | Hand off to the **leanspark-interview** skill / discovery in-app |
+| Committed a bet, asks what's next | `references/08` | Hand off to the **running-lean-interview** skill / discovery in-app |
 
 The full arc for a fresh idea is A (draft) → B (thought-test) → C (split if
 needed) → D, E, F (the three big cracks) → G (commit). Run it
@@ -370,7 +370,7 @@ and the taxonomy is the book's own teaching.
    named — or the idea is honestly parked.
 5. **Then** (`references/08`): the committed bet is a desirability question
    now — real customers, real interviews. Hand off to the
-   **leanspark-interview** skill if installed, or the Customer
+   **running-lean-interview** skill if installed, or the Customer
    Discovery Interview waiting in their LEANSpark Experiments view.
 
 ## The bridge into LEANSpark (standalone mode)
@@ -410,7 +410,7 @@ continue.
      the choreography they are standing in.
 
 2. **Compose the handoff brief.** One paragraph. Its FIRST line is,
-   verbatim: `Drafted with leanspark:stress-test from my own words:`
+   verbatim: `Drafted with running-lean:stress-test from my own words:`
    — then, in this exact order: the one-sentence idea; the sharpest
    customer segment; the split, if one happened; the founder's MSC,
    exactly as stated (omit if not yet asserted); the viability math once
@@ -441,7 +441,7 @@ continue.
 
    Sample (printed form):
    ```
-   Drafted with leanspark:stress-test from my own words:
+   Drafted with running-lean:stress-test from my own words:
    An Airbnb for parking spaces — unused parking owned by businesses in
    downtowns, for people coming into the city for entertainment. Segment:
    downtown drivers headed in for entertainment who'd rather pay for
@@ -479,7 +479,7 @@ continue.
 
 ---
 
-*v1.5.1. Part of the LEANSpark Playbook Skills. The method is Ash Maurya's
+*v1.6.0. Part of the LEANSpark Playbook Skills. The method is Ash Maurya's
 Running Lean; the live prose of this book is at leanspark.ai/playbooks.
 © LEANSTACK — licensed to the installing founder for use with their own
 venture; the scored stress test this skill prepares founders for runs in

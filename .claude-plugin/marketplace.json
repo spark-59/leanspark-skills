@@ -5,12 +5,14 @@
     "name": "LEANSTACK",
     "url": "https://leanspark.ai"
   },
+  "renames": {
+    "leanspark": "running-lean"
+  },
   "plugins": [
     {
-      "name": "leanspark",
-      "source": "./plugins/leanspark",
-      "description": "LEANSpark Playbook Skills in full: leanspark:stress-test (Is Your Idea Worth Pursuing) and leanspark:interview (How to Talk to Customers), complete Running Lean choreographies with every chapter bundled. The scored stress test runs in the founder's LEANSpark workspace at leanspark.ai.",
-      "version": "1.5.1"
+      "name": "running-lean",
+      "source": "./plugins/running-lean",
+      "description": "The founder's practice of Running Lean, in full: running-lean:stress-test (Is Your Idea Worth Pursuing) and running-lean:interview (How to Talk to Customers), complete choreographies with every chapter bundled. The scored stress test runs in the founder's LEANSpark workspace at leanspark.ai."
     }
   ]
 }

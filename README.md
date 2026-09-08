@@ -13,7 +13,7 @@ In Claude Code:
 
 ```
 /plugin marketplace add leanspark/skills
-/plugin install leanspark@leanspark-skills
+/plugin install running-lean@leanspark-skills
 ```
 
 The skills then appear in `/skills` and fire on their own when a
@@ -21,15 +21,19 @@ conversation calls for them. To pick up new skills and updates later:
 
 ```
 /plugin marketplace update leanspark-skills
-/plugin update leanspark@leanspark-skills
+/plugin update running-lean@leanspark-skills
 ```
 
 ## The skills
 
 | Skill | The job | From the book |
 |---|---|---|
-| `leanspark:stress-test` | Idea → committed bet: draft the canvas, thought-test the four core gates, split blurry ideas into separate bets, run the viability math, place the bet | *Is Your Idea Worth Pursuing* |
-| `leanspark:interview` | Conversations → evidence: find recent switchers, run three-act interviews, synthesize Customer Forces, turn interest into real commitments | *How to Talk to Customers* |
+| `running-lean:stress-test` | Idea → committed bet: draft the canvas, thought-test the four core gates, split blurry ideas into separate bets, run the viability math, place the bet | *Is Your Idea Worth Pursuing* |
+| `running-lean:interview` | Conversations → evidence: find recent switchers, run three-act interviews, synthesize Customer Forces, turn interest into real commitments | *How to Talk to Customers* |
+
+The `running-lean` plugin is the founder's practice of Running Lean, the
+method. Next: `coaching-lean`, the coach's practice of the same method, for
+the accelerator and program partners who run founders through it.
 
 Each skill carries its whole book as bundled reference chapters and
 choreographs it move by move. The same packs are also a signed-in zip
